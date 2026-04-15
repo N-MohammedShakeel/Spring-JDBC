@@ -18,6 +18,7 @@ public class App {
         boolean isNotExit = true;
 
         while (isNotExit) {
+            System.out.println();
             System.out.println("1. Add Customer");
             System.out.println("2. Deposit Amount");
             System.out.println("3. Withdraw Amount");

@@ -62,6 +62,16 @@ public class CustomerService {
         Customer sender = repo.findByAccNo(fromAccNo);
         Customer receiver = repo.findByAccNo(toAccNo);
 
+        if(sender == null){
+            System.out.println("Sender Account not Found");
+            return;
+        }
+
+        if(receiver == null){
+            System.out.println("Receiver Account not Found");
+            return;
+        }
+
         if (sender.getBalance() < amount) {
             System.out.println("Insufficient balance in sender account");
             return;
@@ -79,6 +89,11 @@ public class CustomerService {
     public void showAllCustomers() {
         List<Customer> customers = repo.findAll();
 
+        if (customers.isEmpty()){
+            System.out.println("No Data Found");
+            return;
+        }
+
         for (Customer customer : customers) {
             System.out.println(customer);
         }
@@ -86,6 +101,12 @@ public class CustomerService {
 
     public void enquireCustomer(int accNo) {
         Customer customer = repo.findByAccNo(accNo);
+
+        if(customer == null){
+            System.out.println("Account not Found");
+            return;
+        }
+
         System.out.println(customer);
     }
 

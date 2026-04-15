@@ -28,23 +28,27 @@ public class CustomerRepo {
     public Customer findByAccNo(int accNo) {
         String sql = "select * from customer where accno = ?";
 
-        return jdbcTemplate.queryForObject(
-                sql,
-                (rs, rowNum) -> {
-                    Customer customer = new Customer();
-                    customer.setId(rs.getInt("id"));
-                    customer.setAcc_no(rs.getInt("accno"));
-                    customer.setName(rs.getString("name"));
-                    customer.setBalance(rs.getDouble("balance"));
-                    return customer;
-                },
-                accNo
-        );
+        try {
+            return jdbcTemplate.queryForObject(
+                    sql,
+                    (rs, rowNum) -> {
+                        Customer customer = new Customer();
+                        customer.setId(rs.getInt("id"));
+                        customer.setAcc_no(rs.getInt("accno"));
+                        customer.setName(rs.getString("name"));
+                        customer.setBalance(rs.getDouble("balance"));
+                        return customer;
+                    },
+                    accNo
+            );
+        } catch (Exception e) {
+            return null;
+        }
     }
 
-    public int updateBalance(int accNo, double balance) {
+    public void updateBalance(int accNo, double balance) {
         String sql = "update customer set balance = ? where accno = ?";
-        return jdbcTemplate.update(sql, balance, accNo);
+        jdbcTemplate.update(sql, balance, accNo);
     }
 
     public List<Customer> findAll() {
